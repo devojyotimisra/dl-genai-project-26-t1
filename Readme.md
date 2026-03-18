@@ -88,7 +88,7 @@ Ensure the following are installed on your system before proceeding:
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/24f1002239/dl-genai-project-25-t3.git
 cd dl-genai-project
 ```
 
@@ -184,7 +184,7 @@ Explore the dataset, visualize spectrograms, analyze genre distributions, and un
 ### Phase 2 - Training
 
 ```
-notebooks/training/
+notebooks/training/...
 ```
 
 Train models using the instrument-separated stems. Key strategies include:
