@@ -193,15 +193,7 @@ Train models using the instrument-separated stems. Key strategies include:
 - **Feature Extraction:** Mel-spectrograms with configurable parameters
 - **Model Training:** Multi-model training with early stopping, learning rate scheduling, and W&B logging
 
-### Phase 3 - Download the Models
-
-After training and use the models directly:
-
-```bash
-uv run python utils/init_models.py
-```
-
-This downloads all three model checkpoints from Kaggle Hub and saves them to `DATA_DIR`:
+These are the models generated after running the training scripts:
 
 | Directory | Model |
 |---|---|
@@ -209,13 +201,13 @@ This downloads all three model checkpoints from Kaggle Hub and saves them to `DA
 | `model-ft-resnet18-v001/` | Fine-tuned ResNet-18 |
 | `model-ft-efficientnetb2-v001/` | Fine-tuned EfficientNet-B2 |
 
-### Phase 4 - Final Inference & Submission
+### Phase 3 - Final Inference & Submission
 
 ```bash
 uv notebooks/final/final.ipynb
 ```
 
-Load trained model checkpoints, run inference on the test mashups, and generate a `submission.csv` in the required format.
+Load trained model checkpoints, run inference on the test mashups with the best model (automatically detected), and generate a `submission.csv` in the required format.
 
 ---
 
