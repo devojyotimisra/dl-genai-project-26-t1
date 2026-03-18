@@ -1,0 +1,8 @@
+torch
+torchvision
+torchaudio
+librosa
+soundfile
+numpy
+pandas
+gradio

@@ -1,0 +1,12 @@
+import kagglehub
+from dotenv import load_dotenv
+import shutil
+import os
+
+load_dotenv()
+
+kagglehub.login()
+destination = os.getenv('DATA_DIR')
+os.makedirs(destination, exist_ok=True)
+path = kagglehub.competition_download('jan-2026-dl-gen-ai-project')
+shutil.move(path, destination)
