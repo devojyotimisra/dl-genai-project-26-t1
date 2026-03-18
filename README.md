@@ -106,12 +106,14 @@ This reads `pyproject.toml` and `uv.lock` to create a reproducible `.venv/` with
 cp .env.sample .env
 ```
 
-Edit `.env` with your actual values:
+Edit `.env` with your actual values (ABSOLUTE PATHS):
 
 ```env
-DATA_DIR=./data                     # Path where datasets & models will be stored
-ROOT_DIR=.                          # Project root directory
-WANDB_API_KEY=your_wandb_key        # (Optional) Weights & Biases API key for experiment tracking
+DATA_DIR=...
+ROOT_DIR=...
+WORKING_DIR=...
+MODEL_DIR=...
+WANDB_API_KEY=...
 ```
 
 ---
