@@ -203,7 +203,7 @@ These are the models generated after running the training scripts:
 ### Phase 3 - Final Inference & Submission
 
 ```bash
-uv notebooks/final/final.ipynb
+uv notebooks/inference/final.ipynb
 ```
 
 Load trained model checkpoints, run inference on the test mashups with the best model (automatically detected), and generate a `submission.csv` in the required format.
