@@ -112,9 +112,6 @@ Edit `.env` with your actual values:
 DATA_DIR=./data                     # Path where datasets & models will be stored
 ROOT_DIR=.                          # Project root directory
 WANDB_API_KEY=your_wandb_key        # (Optional) Weights & Biases API key for experiment tracking
-MODEL_1_PATH=your/kaggle/model1     # Kaggle Hub path for Model 1 (BaseCNN)
-MODEL_2_PATH=your/kaggle/model2     # Kaggle Hub path for Model 2 (ResNet-18)
-MODEL_3_PATH=your/kaggle/model3     # Kaggle Hub path for Model 3 (EfficientNet-B2)
 ```
 
 ---
