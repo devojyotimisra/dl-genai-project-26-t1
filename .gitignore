@@ -3,3 +3,4 @@ data
 .venv
 working
 models
+wandb
