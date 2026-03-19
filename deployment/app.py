@@ -1,5 +1,3 @@
-import os
-import random
 import warnings
 import numpy as np
 import librosa
@@ -15,10 +13,7 @@ SR = 22050
 N_MELS = 128
 N_FFT = 2048
 HOP_LENGTH = 512
-CROP_SECONDS = 30.0
-NUM_CROPS = 5
 GENRES = ["blues", "classical", "country", "disco", "hiphop", "jazz", "metal", "pop", "reggae", "rock"]
-LABEL2ID = {g: i for i, g in enumerate(GENRES)}
 ID2LABEL = {i: g for i, g in enumerate(GENRES)}
 DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
 MODEL_PATH = "assets/model.pth"
@@ -45,10 +40,10 @@ class GeM1D(nn.Module):
         super(GeM1D, self).__init__()
         self.p = nn.Parameter(torch.ones(1) * p)
         self.eps = eps
+    def gem(self, x, p=3, eps=1e-6):
+        return F.avg_pool1d(x.clamp(min=eps).pow(p), x.size(-1)).pow(1/p)
     def forward(self, x):
         return self.gem(x, p=self.p, eps=self.eps)
-    def gem(self, x, p=3, eps=1e-6):
-        return F.avg_pool1d(x.clamp(min=eps).pow(p), x.size(-1)).pow(1./p)
 
 class Model(nn.Module):
     def __init__(self, num_classes=10):
@@ -86,8 +81,7 @@ class Model(nn.Module):
 def load_model():
     model = Model(num_classes=10)
     state_dict = torch.load(MODEL_PATH, map_location=DEVICE)
-    new_state_dict = {k.replace('module.', '') if k.startswith('module.') else k: v for k, v in state_dict.items()}
-    model.load_state_dict(new_state_dict) 
+    model.load_state_dict(state_dict) 
     model.to(DEVICE)
     model.eval()
     return model
@@ -95,27 +89,12 @@ def load_model():
 model = load_model()
 
 def process_audio(audio_path):
-    y, sr = librosa.load(audio_path, sr=SR)
-    total_samples = len(y)
-    crop_samples = int(SR * CROP_SECONDS)
-    crops = []
-    if total_samples <= crop_samples:
-        padding = max(0, crop_samples - total_samples)
-        y_padded = np.pad(y, (0, padding))
-        crops.append(y_padded)
-    else:
-        for _ in range(NUM_CROPS):
-            start = random.randint(0, total_samples - crop_samples)
-            crop = y[start : start + crop_samples]
-            crops.append(crop)
-    mels_tensors = []
-    for crop in crops:
-        melspec = librosa.feature.melspectrogram(y=crop, sr=SR, n_mels=N_MELS, n_fft=N_FFT, hop_length=HOP_LENGTH)
-        melspec = librosa.power_to_db(melspec, ref=np.max)
-        melspec = (melspec - melspec.mean()) / (melspec.std() + 1e-6)
-        tensor = torch.tensor(melspec, dtype=torch.float32).unsqueeze(0)
-        mels_tensors.append(tensor)
-    return torch.stack(mels_tensors)
+    y, _ = librosa.load(audio_path, sr=SR)
+    melspec = librosa.feature.melspectrogram(y=y, sr=SR, n_mels=N_MELS, n_fft=N_FFT, hop_length=HOP_LENGTH)
+    melspec = librosa.power_to_db(melspec, ref=np.max)
+    melspec = (melspec - melspec.mean()) / (melspec.std() + 1e-6)
+    melspec = torch.tensor(melspec, dtype=torch.float32).unsqueeze(0)
+    return melspec.unsqueeze(1)
 
 def predict(audio_file):
     if not audio_file:
@@ -124,9 +103,8 @@ def predict(audio_file):
     X = X.to(DEVICE)
     with torch.no_grad():
         outputs = model(X)
-        probs = torch.softmax(outputs, dim=1)
-        avg_probs = probs.mean(dim=0)  
-    genre_probs = {ID2LABEL[i]: avg_probs[i].item() for i in range(10)}
+        probs = torch.softmax(outputs, dim=1).squeeze()
+    genre_probs = {ID2LABEL[i]: probs[i].item() for i in range(10)}
     return genre_probs
     
 demo = gr.Interface(
