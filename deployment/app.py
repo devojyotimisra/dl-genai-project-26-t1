@@ -1,3 +1,4 @@
+import os
 import warnings
 import numpy as np
 import librosa
@@ -6,6 +7,8 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torchvision.models import efficientnet_b2
 import gradio as gr
+from dotenv import load_dotenv
+load_dotenv()
 
 warnings.filterwarnings("ignore")
 
@@ -16,7 +19,7 @@ HOP_LENGTH = 512
 GENRES = ["blues", "classical", "country", "disco", "hiphop", "jazz", "metal", "pop", "reggae", "rock"]
 ID2LABEL = {i: g for i, g in enumerate(GENRES)}
 DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
-MODEL_PATH = "assets/model.pth"
+MODEL_PATH = os.getenv('MODEL_3_PATH')
 
 class SEBlock(nn.Module):
     def __init__(self, in_channels, reduction=16):
