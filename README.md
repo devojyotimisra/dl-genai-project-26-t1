@@ -117,7 +117,7 @@ You must accept the competition rules before downloading data.
 
 1. Go to [Kaggle Account Settings](https://www.kaggle.com/settings/account).
 2. Scroll to the **API** section → click **"Create New API Token"**.
-3. A `kaggle.json` file will be downloaded. Place it in the correct location:
+3. The **API KEY** will be generated, keep this safe.
 
 ### Step 3: Download the Dataset
 
@@ -125,7 +125,7 @@ You must accept the competition rules before downloading data.
 uv run python utils/init_dataset.py
 ```
 
-This script authenticates via `kagglehub`, downloads the full competition dataset, and moves it to your configured `DATA_DIR`.
+This script authenticates via `kagglehub`, downloads the full competition dataset, and moves it to your configured `DATA_DIR` (This step will require you to paste the previously aquired **API KEY** in the terminal when prompted).
 
 ---
 
