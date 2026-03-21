@@ -174,7 +174,7 @@ notebooks/training/...
 
 Train models using the instrument-separated stems. Key strategies include:
 
-- **Data Augmentation:** Synthetic mashup creation, noise injection, tempo perturbation, pitch shifting
+- **Data Augmentation:** Synthetic mashup creation, noise injection, changing tempo.
 - **Feature Extraction:** Mel-spectrograms with configurable parameters
 - **Model Training:** Multi-model training with early stopping, learning rate scheduling, and W&B logging
 
@@ -203,13 +203,6 @@ A **Gradio** web application is provided for interactive, real-time genre predic
 This is hosted in huggingface and is a web interface where you can upload any audio track and receive genre predictions with confidence scores for the top-3 predicted genres.
 
 > **[You can view the deployment here](https://devojyotimisra-dlgenai-project.hf.space)**
-
-### Features
-
-- Upload any `.wav`, `.mp3`, or `.flac` audio file
-- Multi-crop inference (5 × 30-second random crops) for robust prediction
-- Real-time probability distribution across all 10 genres
-- No GPU required (runs on CPU)
 
 ---
 
