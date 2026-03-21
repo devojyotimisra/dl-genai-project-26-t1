@@ -23,22 +23,7 @@
 
 ## Problem Statement
 
-The **Messy Mashup** competition challenges participants to classify music genres under realistic and noisy mixing conditions. Unlike standard genre classification benchmarks that operate on clean, studio-quality recordings, this competition tests models on **mashups** - audio tracks constructed by:
-
-1.  Selecting instrument stems (`drums`, `vocals`, `bass`, `others`) from **different songs of the same genre**.
-2.  Applying **tempo adjustments** to synchronize rhythms across stems.
-3.  Mixing the synchronized stems into a **single audio track**.
-4.  Injecting **environmental noise** from the ESC-50 dataset at random positions and intensities.
-
-### Key Challenges
-
-| Challenge | Description |
-|---|---|
-| **Distribution Shift** | Training data consists of clean, isolated stems; test data consists of noisy, recombined mashups. |
-| **Cross-Song Recombination** | Stems originate from different songs, breaking timbral consistency. |
-| **Tempo Warping** | Stems are tempo-adjusted for synchronization, altering temporal characteristics. |
-| **Instrument Imbalance** | Stem mixing levels vary, changing the spectral profile of each mashup. |
-| **Additive Noise** | Environmental sounds (ESC-50) are overlaid at varying SNRs. |
+The **Messy Mashup** competition challenges participants to classify music genres under realistic and noisy mixing conditions. Unlike standard genre classification benchmarks that operate on clean, studio-quality recordings, this competition tests models on **mashups**.
 
 > **The central challenge is bridging the distribution gap between clean training stems and noisy test mashups through robust data augmentation and noise-invariant feature learning.**
 
