@@ -145,7 +145,6 @@ This script authenticates via `kagglehub`, downloads the full competition datase
 ### 3. `mashups/` - Test Set
 
 - **3,020 unlabeled mashup audio files**
-- Constructed from same-genre stems with tempo sync and noise injection
 
 ### 4. `test.csv` - Test Index
 
