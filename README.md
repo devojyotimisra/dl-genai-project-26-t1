@@ -31,7 +31,7 @@ The **Messy Mashup** competition challenges participants to classify music genre
 
 ## Our Approach
 
-This project employs an **ensemble of three deep learning models**, each trained on mel-spectrogram representations of augmented audio data:
+This project employs an **three deep learning models**, each trained on mel-spectrogram representations of augmented audio data:
 
 | Model | Architecture | Description |
 |---|---|---|
@@ -45,8 +45,7 @@ This project employs an **ensemble of three deep learning models**, each trained
 - **Mel Bands:** 128
 - **FFT Window:** 2,048 samples
 - **Hop Length:** 512 samples
-- **Crop Duration:** 30 seconds (5 random crops per track at inference)
-- **Normalization:** Per-spectrogram zero-mean, unit-variance
+- **Duration:** 5 - 30 seconds
 
 ---
 
