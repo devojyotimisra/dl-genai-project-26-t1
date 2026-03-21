@@ -203,7 +203,7 @@ A **Gradio** web application is provided for interactive, real-time genre predic
 
 This is hosted in huggingface and is a web interface where you can upload any audio track and receive genre predictions with confidence scores for the top-3 predicted genres.
 
-> [You can view the deployment here](https://devojyotimisra-dlgenai-project.hf.space)
+> **[You can view the deployment here](https://devojyotimisra-dlgenai-project.hf.space)**
 
 ### Features
 
