@@ -134,7 +134,7 @@ This script authenticates via `kagglehub`, downloads the full competition datase
 ### 1. `genres_stems/` - Training Data
 
 - **10 genres** × **100 songs** × **4 stems** = **4,000 audio files**
-- Stems: `drum.wav`, `vocal.wav`, `bas.wav`, `other.wav`
+- Stems: `drum.wav`, `vocal.wav`, `bass.wav`, `other.wav`
 - Genres: `blues`, `classical`, `country`, `disco`, `hiphop`, `jazz`, `metal`, `pop`, `reggae`, `rock`
 
 ### 2. `ESC-50-master/` - Environmental Noise
