@@ -136,7 +136,7 @@ This script authenticates via `kagglehub`, downloads the full competition datase
 - Stems: `drum.wav`, `vocal.wav`, `bass.wav`, `other.wav`
 - Genres: `blues`, `classical`, `country`, `disco`, `hiphop`, `jazz`, `metal`, `pop`, `reggae`, `rock`
 
-### 2. `ESC-50-master/` - Environmental Noise
+### 2. `ESC-50-master/audio` - Environmental Noise
 
 - **2,000 clips** across **50 sound classes** (e.g., rain, dog barking, engine)
 - Used during mashup creation and available for training-time noise augmentation
