@@ -1,10 +1,10 @@
 # Messy Mashup Kaggle Competition
 
-- **Author** : Devojyoti Misra
-- **Course**: DLGenAI Project
-- **Institution**: IIT Madras
-- **Term**: Jan 2026
-- **Roll Number**: DS24f1002239
+* **Author** : Devojyoti Misra
+* **Course**: DLGenAI Project
+* **Institution**: IIT Madras
+* **Term**: Jan 2026
+* **Roll Number**: DS24f1002239
 
 ---
 
