@@ -25,13 +25,13 @@
 
 The **Messy Mashup** competition challenges participants to classify music genres under realistic and noisy mixing conditions. Unlike standard genre classification benchmarks that operate on clean, studio-quality recordings, this competition tests models on **mashups**.
 
-> **The central challenge is bridging the distribution gap between clean training stems and noisy test mashups through robust data augmentation and noise-invariant feature learning.**
+> **The central challenge is bridging the distribution gap between clean training stems and noisy test mashups through robust data augmentation.**
 
 ---
 
 ## Our Approach
 
-This project employs an **three deep learning models**, each trained on mel-spectrogram representations of augmented audio data:
+This project employs **three deep learning models**, each trained on mel-spectrogram representations of augmented audio data:
 
 | Model | Architecture | Description |
 |---|---|---|
@@ -73,7 +73,6 @@ Ensure the following are installed on your system before proceeding:
 
 ```bash
 git clone https://github.com/24f1002239/dl-genai-project-25-t3.git
-cd dl-genai-project
 ```
 
 ### 2. Create Virtual Environment & Install Dependencies
@@ -148,11 +147,11 @@ This script authenticates via `kagglehub`, downloads the full competition datase
 
 ### 4. `test.csv` - Test Index
 
-Maps each `id` to its corresponding mashup filename.
+- Maps each `id` to its corresponding mashup filename.
 
 ### 5. `sample_submission.csv` - Submission Template
 
-Reference format for Kaggle leaderboard submissions.
+- Reference format for Kaggle leaderboard submissions.
 
 ---
 
@@ -179,12 +178,6 @@ Train models using the instrument-separated stems. Key strategies include:
 - **Model Training:** Multi-model training with early stopping, learning rate scheduling, and W&B logging
 
 These are the models generated after running the training scripts:
-
-| Directory | Model |
-|---|---|
-| `model-basecnn-v001/` | Custom Baseline CNN |
-| `model-ft-resnet18-v001/` | Fine-tuned ResNet-18 |
-| `model-ft-efficientnetb2-v001/` | Fine-tuned EfficientNet-B2 |
 
 ### Phase 3 - Final Inference & Submission
 
