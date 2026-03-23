@@ -139,7 +139,7 @@ This script authenticates via `kagglehub`, downloads the full competition datase
 ### 2. `ESC-50-master/audio` - Environmental Noise
 
 - **2,000 clips** across **50 sound classes** (e.g., rain, dog barking, engine)
-- Used during mashup creation and available for training-time noise augmentation
+- Used for training-time noise augmentation
 
 ### 3. `mashups/` - Test Set
 
@@ -176,8 +176,6 @@ Train models using the instrument-separated stems. Key strategies include:
 - **Data Augmentation:** Synthetic mashup creation, noise injection, changing tempo.
 - **Feature Extraction:** Mel-spectrograms with configurable parameters
 - **Model Training:** Multi-model training with early stopping, learning rate scheduling, and W&B logging
-
-These are the models generated after running the training scripts:
 
 ### Phase 3 - Final Inference & Submission
 
