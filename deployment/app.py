@@ -25,10 +25,10 @@ class SEBlock(nn.Module):
     def __init__(self, in_channels, reduction=16):
         super(SEBlock, self).__init__()
         mid_channels = max(1, in_channels // reduction)
-        self.squeeze = nn.AdaptiveAvgPool2d(1)
+        self.squeeze = nn.AdaptiveAvgPool2d((1,1))
         self.excitation = nn.Sequential(
             nn.Linear(in_channels, mid_channels, bias=False),
-            nn.ReLU(inplace=True),
+            nn.ReLU(),
             nn.Linear(mid_channels, in_channels, bias=False),
             nn.Sigmoid()
         )
