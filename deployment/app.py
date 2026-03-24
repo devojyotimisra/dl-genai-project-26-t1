@@ -23,7 +23,7 @@ MODEL_PATH = os.getenv('MODEL_3_PATH')
 
 class SEBlock(nn.Module):
     def __init__(self, in_channels, reduction=16):
-        super(SEBlock, self).__init__()
+        super().__init__()
         mid_channels = max(1, in_channels // reduction)
         self.squeeze = nn.AdaptiveAvgPool2d((1,1))
         self.excitation = nn.Sequential(
@@ -40,7 +40,7 @@ class SEBlock(nn.Module):
 
 class GeM1D(nn.Module):
     def __init__(self, p=3, eps=1e-6):
-        super(GeM1D, self).__init__()
+        super().__init__()
         self.p = nn.Parameter(torch.ones(1) * p)
         self.eps = eps
     def gem(self, x, p=3, eps=1e-6):
