@@ -1,3 +1,4 @@
+import os
 import warnings
 import numpy as np
 import librosa
@@ -9,6 +10,9 @@ import gradio as gr
 import time
 import threading
 from gradio_client import Client, handle_file
+from dotenv import load_dotenv
+
+load_dotenv()
 
 warnings.filterwarnings("ignore")
 
@@ -19,20 +23,22 @@ HOP_LENGTH = 512
 GENRES = ["blues", "classical", "country", "disco", "hiphop", "jazz", "metal", "pop", "reggae", "rock"]
 ID2LABEL = {i: g for i, g in enumerate(GENRES)}
 DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
-MODEL_PATH = "assets/model.pth"
+MODEL_PATH = os.getenv('MODEL_3_PATH')
+print(MODEL_PATH)
+
 
 def keepalive() -> None:
     time.sleep(20)
 
     while True:
         try:
-            client = Client("https://devojyotimisra-dlgenai-project.hf.space", verbose=False)
+            client = Client("devojyotimisra/24f1002239-t1-2026-dlgenai-project", verbose=False)
             result = client.predict(
                 audio_file=handle_file("https://github.com/gradio-app/gradio/raw/main/test/test_files/audio_sample.wav"),
                 api_name="/predict",
             )
             label = result.get("label", "unknown") if isinstance(result, dict) else result
-            print(f"[Keepalive] ✅  Success — top genre: {label}")
+            print(f"[Keepalive] Success — top genre: {label}")
 
         except Exception as e:
             print(f"[Keepalive] Error: {e}")
