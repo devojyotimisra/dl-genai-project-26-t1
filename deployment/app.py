@@ -7,9 +7,6 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torchvision.models import efficientnet_b2
 import gradio as gr
-import time
-import threading
-from gradio_client import Client, handle_file
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -24,32 +21,6 @@ GENRES = ["blues", "classical", "country", "disco", "hiphop", "jazz", "metal", "
 ID2LABEL = {i: g for i, g in enumerate(GENRES)}
 DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
 MODEL_PATH = os.getenv('MODEL_3_PATH')
-print(MODEL_PATH)
-
-
-def keepalive() -> None:
-    time.sleep(20)
-
-    while True:
-        try:
-            client = Client("devojyotimisra/24f1002239-t1-2026-dlgenai-project", verbose=False)
-            result = client.predict(
-                audio_file=handle_file("https://github.com/gradio-app/gradio/raw/main/test/test_files/audio_sample.wav"),
-                api_name="/predict",
-            )
-            label = result.get("label", "unknown") if isinstance(result, dict) else result
-            print(f"[Keepalive] Success — top genre: {label}")
-
-        except Exception as e:
-            print(f"[Keepalive] Error: {e}")
-
-        time.sleep(500)
-
-
-def start_keepalive_thread() -> threading.Thread:
-    t = threading.Thread(target=keepalive, name="keepalive-cron", daemon=True)
-    t.start()
-    return t
 
 class SEBlock(nn.Module):
     def __init__(self, in_channels, reduction=16):
@@ -151,5 +122,4 @@ demo = gr.Interface(
 )
 
 if __name__ == "__main__":
-    start_keepalive_thread()
     demo.launch()
