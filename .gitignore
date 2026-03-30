@@ -1,0 +1,7 @@
+data
+.env
+.venv
+working
+models
+wandb
+*.csv
